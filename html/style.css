@@ -1,0 +1,65 @@
+/* Journal-like styling for the HTML version of TiS_2Column.tex */
+:root { --accent: #1f4e79; --rule: #999; }
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  color: #111;
+  background: #fff;
+  counter-reset: figure table;
+}
+
+/* Running head with logos */
+.journal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px; margin-bottom: 6px; font-size: 14px;
+}
+.journal-head img { height: 40px; }
+
+.doibar { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.doibar p { margin: 0; }
+.doibar p:last-child { font-size: 12px; letter-spacing: .03em; }
+
+.articletitle { font-size: 1.45em; font-weight: bold; margin: 18px 0 8px; line-height: 1.3; }
+.flushleft p { margin: 6px 0; }
+.flushleft em { font-size: .92em; }
+
+/* Body in a single column */
+.multicols { text-align: justify; margin: 1em 0; }
+@media (max-width: 760px) { body { padding: 16px; } }
+
+h1 { font-size: 1em; font-weight: bold; margin: 1.2em 0 .4em; }
+h2, h3 { font-size: 1em; font-weight: bold; font-style: italic; }
+p { margin: .5em 0; }
+
+a { color: var(--accent); }
+
+/* Figures */
+figure { margin: 1.5em 0; text-align: center; }
+figure img { width: 47%; margin: 4px 1%; vertical-align: top; }
+figcaption { text-align: left; font-size: .95em; margin-top: .5em; }
+figure { counter-increment: figure; }
+figcaption::before { content: "Figure " counter(figure) " "; font-weight: bold; }
+/* pandoc nests the images in an inner figure for multi-image figures */
+figure figure { margin: 0; display: contents; counter-increment: none; }
+
+/* Tables (booktabs look) */
+.table, div[class~="table"] { overflow-x: auto; }
+table { border-collapse: collapse; margin: 1.5em auto; font-size: .95em;
+        border-top: 2px solid #000; border-bottom: 2px solid #000; counter-increment: table; }
+thead th { border-bottom: 1px solid #000; }
+th, td { padding: 4px 10px; }
+table caption { caption-side: top; text-align: left; padding-bottom: 8px; font-size: .95em; }
+table caption::before { content: "Table " counter(table) " "; font-weight: bold; }
+
+/* References */
+.refs { font-size: .9em; text-align: left; }
+.refs ol { padding-left: 2.2em; }
+.refs ol li::marker { content: "[" counter(list-item) "] "; }
+.refs li { margin-bottom: .4em; overflow-wrap: anywhere; }
+.refs code { font-family: inherit; }
